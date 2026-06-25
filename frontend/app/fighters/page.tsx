@@ -30,7 +30,13 @@ const MOBILE_KEYS = new Set<keyof Move>(['move_name', 'startup', 'on_block'])
 // Banner render framing: object-position Y (0 = show top/head, 100 = show bottom/feet).
 const DEFAULT_Y = 16
 // Per-character overrides baked from the in-page adjuster (edit by hand or use ADJUST mode).
-const FRAME_Y: Record<string, number> = {}
+const FRAME_Y: Record<string, number> = {
+  aki: 46, akuma: 25, alex: 37, blanka: 45, cammy: 6, chunli: 25, cviper: 6,
+  deejay: 18, dhalsim: 13, ehonda: 42, elena: 66, guile: 0, ingrid: 56, jp: 6,
+  juri: 60, ken: 20, kimberly: 34, lily: 35, luke: 12, mai: 32, marisa: 30,
+  mbison: 15, rashid: 40, sagat: 10, terry: 20, zangief: 15,
+  // ed, jamie, manon, ryu → default (DEFAULT_Y)
+}
 
 function onBlockColor(val: string | undefined | null): string {
   if (!val) return 'rgba(255,255,255,0.4)'
