@@ -3,7 +3,6 @@ import { useState, useEffect, useMemo } from 'react'
 import Navbar from '@/components/Navbar'
 import Container from '@/components/Container'
 import PageHeader from '@/components/PageHeader'
-import FighterCards from '@/components/FighterCards'
 import FrameStepper from '@/components/FrameStepper'
 import { getFighters, getFighterMoves } from '@/lib/api'
 import { getFighterPortrait, getFighterColor } from '@/lib/portraits'
@@ -209,12 +208,27 @@ export default function FightersPage() {
           {loadingList ? (
             <div style={{ textAlign: 'center', padding: '60px', fontFamily: "'Share Tech Mono', monospace", color: 'rgba(255,255,255,0.7)', letterSpacing: '4px' }}>LOADING…</div>
           ) : (
-            // SF6 character-select tiling: parallelograms interlock (each card's left
-            // slant nests into the previous card's right slant via a -SLANT margin).
-            <FighterCards
-              fighters={filteredFighters}
-              onPick={s => { const f = fighters.find(x => x.slug === s); if (f) selectFighter(f) }}
-            />
+            // UFD-style banner cards: the official Capcom render (with its splash) on a
+            // wide card, name overlaid. Renders served from /public/renders/<slug>.webp.
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(228px, 1fr))', gap: '12px' }}>
+              {filteredFighters.map(f => {
+                const fc = getFighterColor(f.slug)
+                return (
+                  <button key={f.slug} onClick={() => selectFighter(f)} aria-label={f.name}
+                    style={{ position: 'relative', aspectRatio: '2.3 / 1', border: '1px solid rgba(255,255,255,0.1)', background: '#161318', overflow: 'hidden', cursor: 'pointer', padding: 0, transition: 'border-color 0.15s, box-shadow 0.15s' }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = fc; e.currentTarget.style.boxShadow = `0 0 16px ${fc}55` }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.boxShadow = 'none' }}>
+                    <img src={`/renders/${f.slug}.webp`} alt="" loading="lazy"
+                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 16%' }}
+                      onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
+                    <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 62%, rgba(0,0,0,0.45) 0%, transparent 60%)' }} />
+                    <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 10px', fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(1.1rem, 2.4vw, 1.55rem)', letterSpacing: '2px', color: '#fff', textShadow: '0 2px 12px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.85)', lineHeight: 1, pointerEvents: 'none' }}>
+                      {f.name.toUpperCase()}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
           )}
         </Container>
       </main>
