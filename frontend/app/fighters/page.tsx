@@ -3,6 +3,7 @@ import { useState, useEffect, useMemo } from 'react'
 import Navbar from '@/components/Navbar'
 import Container from '@/components/Container'
 import PageHeader from '@/components/PageHeader'
+import FighterCards from '@/components/FighterCards'
 import FrameStepper from '@/components/FrameStepper'
 import { getFighters, getFighterMoves } from '@/lib/api'
 import { getFighterPortrait, getFighterColor } from '@/lib/portraits'
@@ -26,17 +27,6 @@ const COLS: Col[] = [
 ]
 // Mobile keeps the most-scanned columns; the rest live one tap away in the stepper modal.
 const MOBILE_KEYS = new Set<keyof Move>(['move_name', 'startup', 'on_block'])
-
-// Banner render framing: object-position Y (0 = show top/head, 100 = show bottom/feet).
-const DEFAULT_Y = 16
-// Per-character overrides baked from the in-page adjuster (edit by hand or use ADJUST mode).
-const FRAME_Y: Record<string, number> = {
-  aki: 46, akuma: 25, alex: 37, blanka: 45, cammy: 6, chunli: 25, cviper: 6,
-  deejay: 18, dhalsim: 13, ehonda: 42, elena: 66, guile: 0, ingrid: 56, jp: 6,
-  juri: 60, ken: 20, kimberly: 34, lily: 35, luke: 12, mai: 32, marisa: 30,
-  mbison: 15, rashid: 40, sagat: 10, terry: 20, zangief: 15,
-  // ed, jamie, manon, ryu → default (DEFAULT_Y)
-}
 
 function onBlockColor(val: string | undefined | null): string {
   if (!val) return 'rgba(255,255,255,0.4)'
@@ -69,25 +59,9 @@ export default function FightersPage() {
   const [stepMove,      setStepMove]      = useState<Move | null>(null)
   const isDesktop = useIsDesktop()
 
-  // ── Banner framing adjuster ──────────────────────────────────────────────────
-  const [adjustMode, setAdjustMode] = useState(false)
-  const [frameY,     setFrameY]     = useState<Record<string, number>>(FRAME_Y)
-  const [dragSlug,   setDragSlug]   = useState<string | null>(null)
-  const posOf = (slug: string) => frameY[slug] ?? DEFAULT_Y
-
   useEffect(() => {
     getFighters().then(setFighters).catch(() => {}).finally(() => setLoadingList(false))
-    try { const s = localStorage.getItem('fda_frameY'); if (s) setFrameY({ ...FRAME_Y, ...JSON.parse(s) }) } catch { /* ignore */ }
   }, [])
-
-  // Drag a card vertically to reframe its render (adjust mode); persist on release.
-  useEffect(() => {
-    if (!dragSlug) return
-    const move = (e: MouseEvent) => setFrameY(p => ({ ...p, [dragSlug]: Math.max(0, Math.min(100, (p[dragSlug] ?? DEFAULT_Y) + e.movementY * 0.22)) }))
-    const up = () => { setDragSlug(null); setFrameY(p => { localStorage.setItem('fda_frameY', JSON.stringify(p)); return p }) }
-    window.addEventListener('mousemove', move); window.addEventListener('mouseup', up)
-    return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up) }
-  }, [dragSlug])
 
   const selectFighter = async (f: Fighter) => {
     setSelected(f); setMoves([]); setMoveSearch(''); setActiveSection('ALL'); setLoadingMoves(true)
@@ -230,58 +204,17 @@ export default function FightersPage() {
           <PageHeader title="FRAME DATA" subtitle="STREET FIGHTER 6 // SELECT A FIGHTER" accent={`${COL_COLOR}55`} />
 
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="SEARCH FIGHTER…"
-            style={{ width: '100%', padding: '12px 18px', marginBottom: '14px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', outline: 'none', fontFamily: "'Share Tech Mono', monospace", fontSize: '0.78rem', letterSpacing: '2px', boxSizing: 'border-box' }} />
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '18px', flexWrap: 'wrap' }}>
-            <button onClick={() => setAdjustMode(a => !a)}
-              style={{ padding: '6px 13px', background: adjustMode ? `${COL_COLOR}22` : 'rgba(255,255,255,0.05)', border: `1px solid ${adjustMode ? COL_COLOR : 'rgba(255,255,255,0.15)'}`, color: adjustMode ? COL_COLOR : 'rgba(255,255,255,0.65)', cursor: 'pointer', fontFamily: "'Share Tech Mono', monospace", fontSize: '0.64rem', letterSpacing: '1.5px', whiteSpace: 'nowrap' }}>
-              {adjustMode ? '✓ AJUSTEMENT ON — glisse ↕ une carte' : '⚙ AJUSTER LE CADRAGE'}
-            </button>
-            {adjustMode && (
-              <>
-                <button onClick={() => { const r = Object.fromEntries(Object.entries(frameY).map(([k, v]) => [k, Math.round(v)])); navigator.clipboard?.writeText(JSON.stringify(r)) }}
-                  style={{ padding: '6px 13px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.65)', cursor: 'pointer', fontFamily: "'Share Tech Mono', monospace", fontSize: '0.64rem', letterSpacing: '1.5px' }}>
-                  COPIER LES VALEURS
-                </button>
-                <button onClick={() => { setFrameY({}); try { localStorage.removeItem('fda_frameY') } catch { /* ignore */ } }}
-                  style={{ padding: '6px 13px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.5)', cursor: 'pointer', fontFamily: "'Share Tech Mono', monospace", fontSize: '0.64rem', letterSpacing: '1.5px' }}>
-                  RESET
-                </button>
-              </>
-            )}
-          </div>
+            style={{ width: '100%', padding: '12px 18px', marginBottom: '22px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', outline: 'none', fontFamily: "'Share Tech Mono', monospace", fontSize: '0.78rem', letterSpacing: '2px', boxSizing: 'border-box' }} />
 
           {loadingList ? (
             <div style={{ textAlign: 'center', padding: '60px', fontFamily: "'Share Tech Mono', monospace", color: 'rgba(255,255,255,0.7)', letterSpacing: '4px' }}>LOADING…</div>
           ) : (
-            // UFD-style banner cards: the official Capcom render (with its splash) on a
-            // wide card, name overlaid. Renders served from /public/renders/<slug>.webp.
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(228px, 1fr))', gap: '12px' }}>
-              {filteredFighters.map(f => {
-                const fc = getFighterColor(f.slug)
-                return (
-                  <button key={f.slug} aria-label={f.name}
-                    onClick={() => { if (!adjustMode) selectFighter(f) }}
-                    onMouseDown={adjustMode ? e => { e.preventDefault(); setDragSlug(f.slug) } : undefined}
-                    style={{ position: 'relative', aspectRatio: '2.3 / 1', border: `1px solid ${dragSlug === f.slug ? fc : 'rgba(255,255,255,0.1)'}`, background: '#161318', overflow: 'hidden', cursor: adjustMode ? 'ns-resize' : 'pointer', padding: 0, transition: 'border-color 0.15s, box-shadow 0.15s', userSelect: 'none' }}
-                    onMouseEnter={e => { if (!dragSlug) { e.currentTarget.style.borderColor = fc; e.currentTarget.style.boxShadow = `0 0 16px ${fc}55` } }}
-                    onMouseLeave={e => { if (dragSlug !== f.slug) { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.boxShadow = 'none' } }}>
-                    <img src={`/renders/${f.slug}.webp`} alt="" loading="lazy" draggable={false}
-                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: `center ${posOf(f.slug)}%`, pointerEvents: 'none' }}
-                      onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
-                    <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 62%, rgba(0,0,0,0.45) 0%, transparent 60%)', pointerEvents: 'none' }} />
-                    <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 10px', fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(1.1rem, 2.4vw, 1.55rem)', letterSpacing: '2px', color: '#fff', textShadow: '0 2px 12px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.85)', lineHeight: 1, pointerEvents: 'none' }}>
-                      {f.name.toUpperCase()}
-                    </span>
-                    {adjustMode && (
-                      <span style={{ position: 'absolute', top: '4px', right: '6px', fontFamily: "'Share Tech Mono', monospace", fontSize: '0.62rem', color: fc, background: 'rgba(0,0,0,0.72)', padding: '1px 5px', pointerEvents: 'none' }}>
-                        {Math.round(posOf(f.slug))}%
-                      </span>
-                    )}
-                  </button>
-                )
-              })}
-            </div>
+            // SF6 character-select tiling: parallelograms interlock (each card's left
+            // slant nests into the previous card's right slant via a -SLANT margin).
+            <FighterCards
+              fighters={filteredFighters}
+              onPick={s => { const f = fighters.find(x => x.slug === s); if (f) selectFighter(f) }}
+            />
           )}
         </Container>
       </main>
