@@ -114,7 +114,8 @@ def generate_damage_question(db: Session, slug: str, require_gif: bool = True) -
     pool_ints = {_parse_damage(m.damage) for m in candidates if _parse_damage(m.damage) != correct_int}
     pool_ints.discard(None)
     distractors = _pick_damage_distractors(correct_int, pool_ints, rng)
-    choices = [str(v) for v in sorted(distractors + [correct_int])]
+    choices = [str(v) for v in distractors + [correct_int]]
+    rng.shuffle(choices)
     return QuizQuestion(
         move_name=correct_move.move_name,
         section=correct_move.section,
@@ -167,7 +168,8 @@ def generate_startup_question(db: Session, slug: str, require_gif: bool = True) 
     pool_ints = {int(m.startup) for m in candidates if _is_numeric(m.startup) and m.startup != correct_answer}
     rng = random.Random()
     distractors = _pick_distractors(correct_int, pool_ints, rng)
-    choices = [str(v) for v in sorted(distractors + [correct_int])]
+    choices = [str(v) for v in distractors + [correct_int]]
+    rng.shuffle(choices)
 
     return QuizQuestion(
         move_name=correct_move.move_name,
@@ -255,7 +257,8 @@ def _generate_startup_question_rng(
 
     pool_ints = {int(m.startup) for m in candidates if _is_numeric(m.startup) and m.startup != correct_answer}
     distractors = _pick_distractors(correct_int, pool_ints, rng)
-    choices = [str(v) for v in sorted(distractors + [correct_int])]
+    choices = [str(v) for v in distractors + [correct_int]]
+    rng.shuffle(choices)
 
     return QuizQuestion(
         move_name=correct_move.move_name,
@@ -310,7 +313,8 @@ def generate_onblock_question(db: Session, slug: str, require_gif: bool = True) 
     pool_ints = {_parse_on_block(m.on_block) for m in candidates if _parse_on_block(m.on_block) != correct_int}
     pool_ints.discard(None)
     distractors = _pick_onblock_distractors(correct_int, pool_ints, rng)
-    choices = [_fmt_ob(v) for v in sorted(distractors + [correct_int])]
+    choices = [_fmt_ob(v) for v in distractors + [correct_int]]
+    rng.shuffle(choices)
     return QuizQuestion(
         move_name=correct_move.move_name,
         section=correct_move.section,
@@ -351,7 +355,8 @@ def generate_onhit_question(db: Session, slug: str, require_gif: bool = True) ->
     pool_ints = {_parse_on_block(m.on_hit) for m in candidates if _parse_on_block(m.on_hit) != correct_int}
     pool_ints.discard(None)
     distractors = _pick_onblock_distractors(correct_int, pool_ints, rng)
-    choices = [_fmt_ob(v) for v in sorted(distractors + [correct_int])]
+    choices = [_fmt_ob(v) for v in distractors + [correct_int]]
+    rng.shuffle(choices)
     return QuizQuestion(
         move_name=correct_move.move_name,
         section=correct_move.section,
@@ -391,7 +396,8 @@ def generate_recovery_question(db: Session, slug: str, require_gif: bool = True)
     correct_int = int(correct_answer)
     pool_ints = {int(m.recovery) for m in candidates if _is_numeric(m.recovery) and m.recovery != correct_answer}
     distractors = _pick_distractors(correct_int, pool_ints, rng)
-    choices = [str(v) for v in sorted(distractors + [correct_int])]
+    choices = [str(v) for v in distractors + [correct_int]]
+    rng.shuffle(choices)
     return QuizQuestion(
         move_name=correct_move.move_name,
         section=correct_move.section,
@@ -431,7 +437,8 @@ def generate_active_question(db: Session, slug: str, require_gif: bool = True) -
     correct_int = int(correct_answer)
     pool_ints = {int(m.active) for m in candidates if _is_numeric(m.active) and m.active != correct_answer}
     distractors = _pick_distractors(correct_int, pool_ints, rng)
-    choices = [str(v) for v in sorted(distractors + [correct_int])]
+    choices = [str(v) for v in distractors + [correct_int]]
+    rng.shuffle(choices)
     return QuizQuestion(
         move_name=correct_move.move_name,
         section=correct_move.section,
