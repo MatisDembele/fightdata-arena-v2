@@ -110,7 +110,7 @@ export default function Navbar() {
   // Navbar mirrors the home carousel exactly: same destinations, same order.
   const links: { href: string; label: string; color: string; colorAlt: string; external?: boolean }[] = [
     { href: '/quiz',                             label: t('home.mode_quiz'),      color: '#ff2d78', colorAlt: '#9b1fff' },
-    { href: 'https://ultimateframedata.com/sf6', label: t('home.mode_db'),        color: '#00f0ff', colorAlt: '#0050ff', external: true },
+    { href: '/fighters', label: t('home.mode_db'),        color: '#00f0ff', colorAlt: '#0050ff', external: false },
     { href: '/multi',                            label: t('home.mode_multi'),     color: '#ffe000', colorAlt: '#ff6a00' },
     { href: '/challenge',                        label: t('home.mode_challenge'), color: '#00ff88', colorAlt: '#00b894' },
     { href: '/guide',                            label: t('home.mode_learn'),     color: '#c084fc', colorAlt: '#7c3aed' },

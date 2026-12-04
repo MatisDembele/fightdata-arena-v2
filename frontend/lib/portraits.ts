@@ -32,6 +32,8 @@ const PORTRAIT_MAP: Record<string, number> = {
   cviper:   28,
   alex:     29,
   ingrid:     30,
+  yasmine:  31,
+  arjun:    32,
 }
 
 export const getFighterPortrait = (slug: string): string => {
@@ -71,6 +73,8 @@ export const FIGHTER_COLORS: Record<string, string> = {
   sagat:    "#6a4a1a",
   cviper:   "#1a4a6a",
   alex:     "#2a4a6a",
+  yasmine:  "#8a2a6a",
+  arjun:    "#5a3a1a",
 }
 
 export const getFighterColor = (slug: string): string => {

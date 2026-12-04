@@ -19,6 +19,7 @@ const FIGHTERS = [
   'manon','marisa','jp','zangief','lily','cammy',
   'rashid','aki','ed','akuma','mbison','terry',
   'mai','elena','sagat','cviper','alex','ingrid',
+  'yasmine','arjun',
 ]
 
 interface PublicRoom {

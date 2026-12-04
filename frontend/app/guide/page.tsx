@@ -527,7 +527,7 @@ export default function FrameDataPage() {
             <p style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: 'clamp(1.1rem, 2.4vw, 1.4rem)', fontWeight: 700, lineHeight: 1.5, color: '#fff', margin: 0, maxWidth: '480px' }}>{c.cta_t}</p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
               <Link href="/quiz" style={{ padding: '14px 32px', background: `linear-gradient(90deg, #7c3aed, ${ACCENT})`, color: '#fff', textDecoration: 'none', fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.1rem', letterSpacing: '4px', boxShadow: `0 0 24px ${ACCENT}44` }}>{c.cta_btn}</Link>
-              <a href="https://ultimateframedata.com/sf6" target="_blank" rel="noopener noreferrer" style={{ padding: '14px 28px', background: 'none', border: '1px solid rgba(255,255,255,0.18)', color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontFamily: "'Bebas Neue', sans-serif", fontSize: '1rem', letterSpacing: '3px' }}>{c.db_btn}</a>
+              <Link href="/fighters" style={{ padding: '14px 28px', background: 'none', border: '1px solid rgba(255,255,255,0.18)', color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontFamily: "'Bebas Neue', sans-serif", fontSize: '1rem', letterSpacing: '3px' }}>{c.db_btn}</Link>
             </div>
           </section>
 
