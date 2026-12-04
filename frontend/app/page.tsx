@@ -113,7 +113,7 @@ export default function Home() {
     },
     {
       id: 'database', label: t('home.mode_db'), sub: t('home.db_sub'),
-      href: 'https://ultimateframedata.com/sf6', external: true,
+      href: '/fighters', external: false,
       color: '#00f0ff', colorAlt: '#0050ff',
       desc: t('home.db_desc'),
     },
