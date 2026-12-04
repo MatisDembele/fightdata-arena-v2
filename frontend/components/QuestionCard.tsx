@@ -63,7 +63,7 @@ function titleSection(s?: string): string {
   return s.replace(/[_.]/g, ' ').trim().toUpperCase()
 }
 
-export function GifSection({ gifUrl, gifPath, moveName, color, fallback = 'HITBOX PREVIEW', input, section, flexible }: GifSectionProps) {
+export function GifSection({ gifUrl, gifPath, moveName, color, fallback = 'MOVE PREVIEW', input, section, flexible }: GifSectionProps) {
   // Optimized WebP (CDN) first, then original gif_url, then local API path.
   const sources = useMemo(() => gifSources(gifUrl, gifPath), [gifUrl, gifPath])
   const imgRef = useRef<HTMLImageElement>(null)

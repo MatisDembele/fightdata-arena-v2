@@ -1,5 +1,5 @@
 'use client'
-// Precise frame-by-frame hitbox viewer. Loads a sprite sheet (one image, all frame-data frames)
+// Precise frame-by-frame move viewer (no hitbox overlay). Loads a sprite sheet (one image, all frame-data frames)
 // + frames.json from the CDN and lets you step frame by frame, each frame coloured by its phase
 // (startup / active / recovery) — the same frame data shown in the table. Falls back to the
 // animated gif when a move has no sprite sheet yet, so it is safe to open on any move.
@@ -149,7 +149,7 @@ export default function FrameStepper({
           {status === 'none' && (
             gifFallback
               ? <img src={gifFallback} alt={move.move_name} style={{ width: '100%', maxWidth: '100%', height: 'auto', display: 'block' }} />
-              : <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: '0.72rem', letterSpacing: '2px', color: 'rgba(255,255,255,0.5)', textAlign: 'center', padding: '50px 20px' }}>NO HITBOX PREVIEW YET</div>
+              : <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: '0.72rem', letterSpacing: '2px', color: 'rgba(255,255,255,0.5)', textAlign: 'center', padding: '50px 20px' }}>NO FRAME-BY-FRAME PREVIEW YET</div>
           )}
           {status === 'none' && gifFallback && (
             <div style={{ position: 'absolute', top: 6, right: 8, fontFamily: "'Share Tech Mono', monospace", fontSize: '0.55rem', letterSpacing: '1px', color: 'rgba(255,255,255,0.4)' }}>ANIMATED (no step data)</div>

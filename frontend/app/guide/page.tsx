@@ -92,7 +92,7 @@ const CONTENT: Record<Lang, Content> = {
     cs4: 'Blocked move at −X? Punish it with a move that starts in ≤ X frames.',
     cta_t: 'That’s frame data. Now burn it into muscle memory.',
     cta_btn: 'Train on the quiz →',
-    db_btn: 'Full frame data ↗',
+    db_btn: 'Full frame data',
   },
   fr: {
     read_time: '5 min de lecture · 4 chapitres',
@@ -143,7 +143,7 @@ const CONTENT: Record<Lang, Content> = {
     cs4: 'Coup gardé à −X ? Punis-le avec un coup qui sort en ≤ X frames.',
     cta_t: 'Ça, c’est la frame data. Maintenant grave-la dans tes réflexes.',
     cta_btn: 'S’entraîner sur le quiz →',
-    db_btn: 'Frame data complète ↗',
+    db_btn: 'Frame data complète',
   },
   es: {
     read_time: '5 min de lectura · 4 capítulos',
@@ -194,7 +194,7 @@ const CONTENT: Record<Lang, Content> = {
     cs4: '¿Movimiento bloqueado a −X? Castígalo con un movimiento que salga en ≤ X frames.',
     cta_t: 'Eso es la frame data. Ahora grábala en tu memoria muscular.',
     cta_btn: 'Entrena en el quiz →',
-    db_btn: 'Frame data completa ↗',
+    db_btn: 'Frame data completa',
   },
   ja: {
     read_time: '5分で読める · 全4章',
@@ -245,7 +245,7 @@ const CONTENT: Record<Lang, Content> = {
     cs4: 'ガードした技が−X？ 発生X以下の技で反撃。',
     cta_t: 'これがフレームデータ。あとは体に刻み込もう。',
     cta_btn: 'クイズで練習する →',
-    db_btn: 'フレームデータ一覧 ↗',
+    db_btn: 'フレームデータ一覧',
   },
 }
 
@@ -527,7 +527,7 @@ export default function FrameDataPage() {
             <p style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: 'clamp(1.1rem, 2.4vw, 1.4rem)', fontWeight: 700, lineHeight: 1.5, color: '#fff', margin: 0, maxWidth: '480px' }}>{c.cta_t}</p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
               <Link href="/quiz" style={{ padding: '14px 32px', background: `linear-gradient(90deg, #7c3aed, ${ACCENT})`, color: '#fff', textDecoration: 'none', fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.1rem', letterSpacing: '4px', boxShadow: `0 0 24px ${ACCENT}44` }}>{c.cta_btn}</Link>
-              <a href="https://ultimateframedata.com/sf6" target="_blank" rel="noopener noreferrer" style={{ padding: '14px 28px', background: 'none', border: '1px solid rgba(255,255,255,0.18)', color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontFamily: "'Bebas Neue', sans-serif", fontSize: '1rem', letterSpacing: '3px' }}>{c.db_btn}</a>
+              <Link href="/fighters" style={{ padding: '14px 28px', background: 'none', border: '1px solid rgba(255,255,255,0.18)', color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontFamily: "'Bebas Neue', sans-serif", fontSize: '1rem', letterSpacing: '3px' }}>{c.db_btn}</Link>
             </div>
           </section>
 

@@ -13,7 +13,7 @@ import type { Fighter, Move } from '@/types'
 const COL_COLOR = '#00f0ff'
 
 // Frame-data columns. The startup / active / recovery triplet is colour-keyed to the
-// hitbox stepper's phase timeline so the table and the gif read as one system.
+// frame stepper's phase timeline so the table and the gif read as one system.
 type Col = { key: keyof Move; label: string; w: string; color?: string; kind?: 'name' | 'onblock' }
 const COLS: Col[] = [
   { key: 'move_name', label: 'MOVE',     w: 'minmax(160px, 2.4fr)', kind: 'name' },
@@ -138,7 +138,7 @@ export default function FightersPage() {
               <span style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 ON&nbsp;BLOCK: <Dot c="#ff2d78" t="PUNISH" /><Dot c="#4ade80" t="PLUS" /><Dot c="#ffe000" t="SAFE" />
               </span>
-              <span style={{ color: color }}>▶ click a move → hitbox frame by frame</span>
+              <span style={{ color: color }}>▶ click a move → frame by frame</span>
             </div>
 
             {/* table */}
@@ -157,7 +157,7 @@ export default function FightersPage() {
 
                 {/* rows */}
                 {filtered.map((move, i) => (
-                  <div key={i} onClick={() => setStepMove(move)} title="View hitbox frame by frame"
+                  <div key={i} onClick={() => setStepMove(move)} title="View frame by frame"
                     style={{ display: 'grid', gridTemplateColumns: grid, gap: '8px', padding: '9px 14px', alignItems: 'center', background: i % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'transparent', borderBottom: '1px solid rgba(255,255,255,0.04)', cursor: 'pointer', transition: 'background 0.12s' }}
                     onMouseEnter={e => { e.currentTarget.style.background = `${color}16` }}
                     onMouseLeave={e => { e.currentTarget.style.background = i % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'transparent' }}>
