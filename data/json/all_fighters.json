@@ -1234,7 +1234,7 @@
         "cancel": "C",
         "notes": "Juggle state on air hit.",
         "gif_url": null,
-        "gif_path": "gifs/akuma/akuma-jumping-medium-punch.gif"
+        "gif_path": null
       },
       {
         "section": "jump attacks",
@@ -1250,7 +1250,7 @@
         "cancel": null,
         "notes": null,
         "gif_url": null,
-        "gif_path": "gifs/akuma/akuma-jumping-heavy-punch.gif"
+        "gif_path": null
       },
       {
         "section": "jump attacks",
@@ -1266,7 +1266,7 @@
         "cancel": null,
         "notes": "Crosses up.",
         "gif_url": null,
-        "gif_path": "gifs/akuma/akuma-jumping-light-kick.gif"
+        "gif_path": null
       },
       {
         "section": "jump attacks",
@@ -1282,7 +1282,7 @@
         "cancel": null,
         "notes": "Crosses up.",
         "gif_url": null,
-        "gif_path": "gifs/akuma/akuma-jumping-medium-kick.gif"
+        "gif_path": null
       },
       {
         "section": "jump attacks",
@@ -1466,7 +1466,7 @@
         "cancel": null,
         "notes": "Fully invincible frames 1-8.",
         "gif_url": null,
-        "gif_path": "gifs/akuma/akuma-od-gou-shoryuken.gif",
+        "gif_path": null,
         "input": "Forward, Down, Down-Forward + PP"
       },
       {
@@ -1483,7 +1483,7 @@
         "cancel": null,
         "notes": "Limited juggle state on hit, whiffs on crouching opponents.",
         "gif_url": null,
-        "gif_path": "gifs/akuma/akuma-l-tatsumaki-zanku-kyaku.gif",
+        "gif_path": null,
         "input": "Down, Down-Back, Back + Light Kick"
       },
       {
@@ -1500,7 +1500,7 @@
         "cancel": null,
         "notes": "Whiffs on crouching opponents.",
         "gif_url": null,
-        "gif_path": "gifs/akuma/akuma-m-tatsumaki-zanku-kyaku.gif",
+        "gif_path": null,
         "input": "Down, Down-Back, Back + Medium Kick"
       },
       {
@@ -1517,7 +1517,7 @@
         "cancel": null,
         "notes": "Heavy version *does* hit crouching opponents.",
         "gif_url": null,
-        "gif_path": "gifs/akuma/akuma-h-tatsumaki-zanku-kyaku.gif",
+        "gif_path": null,
         "input": "Down, Down-Back, Back + Heavy Kick"
       },
       {
